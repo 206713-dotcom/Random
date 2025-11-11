@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Random Name Picker</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #e8f4ff;
+    text-align: center;
+    padding: 20px;
+  }
+  textarea {
+    width: 90%;
+    height: 200px;
+    font-size: 16px;
+    margin-bottom: 10px;
+    padding: 10px;
+    border-radius: 5px;
+  }
+  button {
+    background-color: #2196f3;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    margin: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 5px;
+  }
+  button:hover {
+    background-color: #0b7dda;
+  }
+  #result {
+    font-size: 20px;
+    margin-top: 20px;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+<h1>🎲 Random Name Picker</h1>
+<p>Enter names, one per line:</p>
+<textarea id="nameList" placeholder="Alice&#10;Bob&#10;Charlie&#10;David"></textarea><br>
+<button onclick="pickThree()">Pick 3 Names</button>
+<button onclick="clearList()">Clear List</button>
+
+<div id="result"></div>
+
+<script>
+function pickThree() {
+  let textarea = document.getElementById('nameList');
+  let names = textarea.value.split('\n').map(n => n.trim()).filter(n => n);
+
+  if (names.length < 3) {
+    alert('You need at least 3 names to pick!');
+    return;
+  }
+
+  // Remove duplicate names for this pick
+  let uniqueNames = [...new Set(names)];
+
+  if (uniqueNames.length < 3) {
+    alert('Not enough unique names to pick 3!');
+    return;
+  }
+
+  let picked = [];
+  for (let i = 0; i < 3; i++) {
+    let index = Math.floor(Math.random() * uniqueNames.length);
+    picked.push(uniqueNames[index]);
+    // Remove the picked name from uniqueNames
+    let nameToRemove = uniqueNames[index];
+    uniqueNames.splice(index, 1);
+    // Remove only the first occurrence from original names
+    let originalIndex = names.indexOf(nameToRemove);
+    if (originalIndex > -1) names.splice(originalIndex, 1);
+  }
+
+  document.getElementById('result').innerText = '🎉 Picked: ' + picked.join(', ');
+  textarea.value = names.join('\n');
+}
+
+function clearList() {
+  document.getElementById('nameList').value = '';
+  document.getElementById('result').innerText = '';
+}
+</script>
+
+</body>
+</html>
